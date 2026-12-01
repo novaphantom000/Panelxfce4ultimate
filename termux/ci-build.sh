@@ -6,9 +6,13 @@ export DEBIAN_FRONTEND=noninteractive
 
 pkg update -y
 pkg install -y x11-repo
-pkg install -y clang meson ninja pkg-config dpkg binutils \
+pkg update -y   # refresh the index so x11-repo packages (gtk3, xfce4-panel, ...) are visible
+# Termux has no "meson" package: it comes from pip. clang/ninja/pkg-config are normal packages.
+pkg install -y clang ninja pkg-config dpkg binutils python python-pip \
   gtk3 xfce4-panel libxfce4ui libxfce4util xfconf libwnck \
   libx11 libxtst libdbusmenu libdbusmenu-gtk3
+pip install meson || pip install --break-system-packages meson
+meson --version
 
 cp -r /src "$HOME/src"
 cd "$HOME/src"

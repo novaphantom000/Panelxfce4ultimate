@@ -7,12 +7,14 @@ set -e
 
 pkg update -y
 pkg install -y x11-repo
-# Everything below is in the official Termux repos (x11-repo); no source builds of deps needed.
+pkg update -y   # refresh the index so x11-repo packages become visible
+# Everything below is in the official Termux repos (x11-repo) except meson, which comes from pip.
 # Termux packages ship their headers, so there are no separate -dev packages.
-pkg install -y clang meson ninja pkg-config git \
+pkg install -y clang ninja pkg-config git python python-pip \
   gtk3 xfce4-panel libxfce4ui libxfce4util xfconf libwnck \
   libx11 libxtst libdbusmenu libdbusmenu-gtk3
-# Optional: global menu for GTK apps (macOS layout), mixer, bluetooth/power helpers
+pip install meson || pip install --break-system-packages meson
+# Optional: global menu for GTK apps (macOS layout), mixer
 pkg install -y vala-panel-appmenu pavucontrol 2>/dev/null || true
 
 SRC=$(cd "$(dirname "$0")/.." && pwd)
