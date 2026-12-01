@@ -4,6 +4,14 @@ project('xfce4-ultimate-shell', 'c',
   default_options: ['c_std=gnu11', 'warning_level=2']
 )
 add_project_arguments('-Wno-unused-parameter', language: 'c')
+
+# Install prefix and shell path are baked in so the plugin also works where
+# there is no /usr and no /bin/sh (Termux: $PREFIX = /data/data/com.termux/files/usr).
+prefix_str = get_option('prefix')
+sh_prog    = find_program('sh', required: false)
+sh_path    = sh_prog.found() ? sh_prog.full_path() : '/bin/sh'
+add_project_arguments('-DULTIMATE_PREFIX="' + prefix_str + '"',
+                      '-DULTIMATE_SH="' + sh_path + '"', language: 'c')
 gtk_dep       = dependency('gtk+-3.0')
 glib_dep      = dependency('glib-2.0')
 gio_unix_dep  = dependency('gio-unix-2.0')

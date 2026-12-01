@@ -19,7 +19,13 @@
  *    "org.gtk.Actions.Activate(...)" for native GMenuModel GTK3 apps.
  * ========================================================================= */
 
-#define APPMENU_CACHE_FILE "/tmp/ultimate-shell-appmenu.cache"
+/* g_get_tmp_dir() honours $TMPDIR (Termux has no /tmp) */
+#define APPMENU_CACHE_FILE (appmenu_cache_path())
+static const gchar *appmenu_cache_path(void) {
+    static gchar *p = NULL;
+    if (!p) p = g_build_filename(g_get_tmp_dir(), "ultimate-shell-appmenu.cache", NULL);
+    return p;
+}
 
 typedef struct {
     gchar *bus_name;

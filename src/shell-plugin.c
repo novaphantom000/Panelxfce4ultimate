@@ -1316,7 +1316,7 @@ static void sync_xfce_panel_edge_and_size(UltimateShell *shell, gboolean is_mac)
    xsettings "Gtk/Modules" list. Add/remove ONLY our module so other modules the user has
    (e.g. canberra-gtk-module for sounds) are kept. */
 static gboolean appmenu_module_installed(void) {
-    const gchar *bases[] = { "/usr/lib/x86_64-linux-gnu", "/usr/lib/aarch64-linux-gnu",
+    const gchar *bases[] = { ULTIMATE_PREFIX "/lib", "/usr/lib/x86_64-linux-gnu", "/usr/lib/aarch64-linux-gnu",
                              "/usr/lib/i386-linux-gnu", "/usr/lib64", "/usr/lib", "/usr/local/lib", NULL };
     for (gint i = 0; bases[i]; i++) {
         gchar *p = g_build_filename(bases[i], "gtk-3.0", "modules", "libappmenu-gtk-module.so", NULL);
@@ -2907,6 +2907,7 @@ static gboolean try_run_native_exo_icon_chooser(GtkWindow *parent, const gchar *
         const gchar *libs[] = {
             "libexo-2.so.0",
             "libexo-2.so",
+            ULTIMATE_PREFIX "/lib/libexo-2.so.0",
             "/usr/lib/x86_64-linux-gnu/libexo-2.so.0",
             "/usr/lib/libexo-2.so.0",
             NULL
@@ -3026,7 +3027,7 @@ static void on_fast_chooser_filter_changed(GtkWidget *w, FastIconChooserUI *ui) 
         gtk_file_filter_set_name(filter, "Icon & Image Files (*.svg, *.png, *.xpm, *.ico)");
         gtk_file_filter_add_pixbuf_formats(filter);
         gtk_file_chooser_add_filter(GTK_FILE_CHOOSER(fc), filter);
-        gtk_file_chooser_set_current_folder(GTK_FILE_CHOOSER(fc), "/usr/share/pixmaps");
+        gtk_file_chooser_set_current_folder(GTK_FILE_CHOOSER(fc), ULTIMATE_PREFIX "/share/pixmaps");
         if (gtk_dialog_run(GTK_DIALOG(fc)) == GTK_RESPONSE_ACCEPT) {
             gchar *fname = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(fc));
             if (fname) {
@@ -3585,11 +3586,11 @@ static GList *list_theme_dirs(gint kind) {
     if (icons) {
         dirs[0] = g_build_filename(g_get_home_dir(), ".icons", NULL);
         dirs[1] = g_build_filename(g_get_user_data_dir(), "icons", NULL);
-        dirs[2] = g_strdup("/usr/share/icons");
+        dirs[2] = g_strdup(ULTIMATE_PREFIX "/share/icons");
     } else {
         dirs[0] = g_build_filename(g_get_home_dir(), ".themes", NULL);
         dirs[1] = g_build_filename(g_get_user_data_dir(), "themes", NULL);
-        dirs[2] = g_strdup("/usr/share/themes");
+        dirs[2] = g_strdup(ULTIMATE_PREFIX "/share/themes");
     }
     dirs[3] = NULL;
     for (gint d = 0; dirs[d]; d++) {

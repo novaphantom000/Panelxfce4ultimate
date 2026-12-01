@@ -446,7 +446,7 @@ static GdkPixbuf *load_xfwm_asset_ex(const gchar *theme_name, const gchar *base_
     gchar *dirs[4] = {
         g_build_filename(g_get_home_dir(), ".themes", theme_name, "xfwm4", NULL),
         g_build_filename(g_get_user_data_dir(), "themes", theme_name, "xfwm4", NULL),
-        g_build_filename("/usr/share/themes", theme_name, "xfwm4", NULL),
+        g_build_filename(ULTIMATE_PREFIX "/share/themes", theme_name, "xfwm4", NULL),
         NULL
     };
 

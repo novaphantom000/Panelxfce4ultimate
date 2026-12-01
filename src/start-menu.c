@@ -2056,7 +2056,7 @@ static void on_confirm_power_action(GtkButton *btn, const gchar *action_type) {
     gtk_widget_destroy(dlg);
 
     if (resp == GTK_RESPONSE_ACCEPT) {
-        gchar *argv[] = { "/bin/sh", "-c", (gchar *)cmd, NULL };
+        gchar *argv[] = { ULTIMATE_SH, "-c", (gchar *)cmd, NULL };
         g_spawn_async(NULL, argv, NULL, G_SPAWN_DEFAULT, NULL, NULL, NULL, NULL);
     }
 }
@@ -5779,7 +5779,7 @@ void start_menu_update_button_appearance(UltimateShell *shell) {
  * ========================================================================= */
 /* run through sh so "||" fallbacks and $DISPLAY work; panel stays the live parent (pkexec) */
 static void on_sbm_cmd(GtkMenuItem *mi, const gchar *cmd) {
-    gchar *argv[] = { "/bin/sh", "-c", (gchar *)cmd, NULL };
+    gchar *argv[] = { ULTIMATE_SH, "-c", (gchar *)cmd, NULL };
     GPid pid = 0;
     if (g_spawn_async(NULL, argv, NULL, G_SPAWN_DO_NOT_REAP_CHILD, NULL, NULL, &pid, NULL))
         g_child_watch_add(pid, on_spawned_child_exited, NULL);
