@@ -29,7 +29,7 @@ jobs:
           rc=${PIPESTATUS[0]}
           if [ "$rc" -ne 0 ]; then
             # surface the end of the log as an annotation (easy to read from the checks UI/API)
-            echo "::error title=Termux build failed (exit $rc)::$(tail -n 40 build.log | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+            echo "::error title=Termux build failed (exit $rc)::$(tail -n 200 build.log | tr '\\r' '\\n' | grep -v 'Reading database' | tail -n 50 | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
             exit "$rc"
           fi
           ls -l out
