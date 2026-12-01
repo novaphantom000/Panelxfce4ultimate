@@ -1,0 +1,58 @@
+name: termux-aarch64
+
+# Builds the plugin inside a real aarch64 Termux (bionic libc, Termux repos) and
+# packages a Termux .deb. Needs an arm64 runner: free for public repos. For a
+# private repo, switch runs-on to ubuntu-latest and add docker/setup-qemu-action
+# before the build step (slow, but works).
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  termux:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build in Termux (aarch64)
+        run: |
+          mkdir -p out && chmod 777 out
+          docker run --rm \
+            -v "$PWD:/src:ro" \
+            -v "$PWD/out:/out" \
+            termux/termux-docker:aarch64 \
+            bash /src/termux/ci-build.sh
+          ls -l out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xfce4-ultimate-shell-termux-aarch64
+          path: out/*.deb
+          if-no-files-found: error
+
+  # Tag v* (e.g. v0.4.2-termux1) and the Termux .deb is attached to the release.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: termux
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: xfce4-ultimate-shell-termux-aarch64
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.deb
+          generate_release_notes: true
+          body: |
+            Termux (aarch64) package. In Termux:
+
+            ```
+            pkg install x11-repo
+            pkg install ./xfce4-ultimate-shell_*_aarch64.deb
+            xfce4-panel -r
+            ```

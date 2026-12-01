@@ -1,5 +1,22 @@
 # Ultimate Shell for XFCE
 
+> **Fork note:** this is a fork of [eixert23/xfce4-ultimate-shell](https://github.com/eixert23/xfce4-ultimate-shell)
+> with **Termux (aarch64 / termux-x11)** support. Upstream history is kept; Termux changes are in `termux/` and a few path fixes in `src/`.
+> [![termux-aarch64](https://github.com/novaphantom000/Panelxfce4ultimate/actions/workflows/termux.yml/badge.svg)](https://github.com/novaphantom000/Panelxfce4ultimate/actions/workflows/termux.yml)
+
+## Termux (aarch64)
+
+Install the prebuilt package from the latest [release](../../releases) / CI artifact:
+
+```
+pkg install x11-repo
+pkg install ./xfce4-ultimate-shell_*_aarch64.deb
+xfce4-panel -r
+```
+
+or build from source: `sh termux/build-termux.sh`. Details and limitations: [termux/README-termux.md](termux/README-termux.md).
+
+
 **xfce4-ultimate-shell** is an XFCE panel plugin that turns the panel into a complete
 desktop shell, in three styles you can switch between at any time:
 
